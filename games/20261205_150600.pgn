@@ -1,0 +1,18 @@
+[Event "Autonomous Chess Match"]
+[Site "?"]
+[Date "2026.12.05"]
+[Round "?"]
+[White "Stockfish White"]
+[Black "Stockfish Black"]
+[Result "1/2-1/2"]
+[Termination "Termination.THREEFOLD_REPETITION"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1 Nxe5
+8. Rxe5 O-O 9. d4 Bf6 10. Re1 Re8 11. Bf4 Rxe1 12. Qxe1 Ne8 13. c3 d5 14. Bd3
+g6 15. Nd2 Ng7 16. Nf3 Bf5 17. Bxf5 Nxf5 18. Qd2 Be7 19. Re1 Bf8 20. Qe2 c6 21.
+Ne5 Qe7 22. g4 Ng7 23. Qf3 Ne6 24. Kg2 Qf6 25. Nd3 Re8 26. Re3 Nxf4+ 27. Qxf4
+Qxf4 28. Nxf4 Rxe3 29. fxe3 Bd6 30. Kf3 g5 31. Nh5 Bxh2 32. e4 dxe4+ 33. Kxe4
+Kf8 34. Nf6 Bf4 35. c4 Ke7 36. Nxh7 Ke6 37. d5+ cxd5+ 38. cxd5+ Kd6 39. Nf6 Bc1
+40. b4 Ba3 41. b5 Bb2 42. Kf5 Bc1 43. Ke4 Bb2 44. Nh7 Bc1 45. Kd4 Bb2+ 46. Ke4
+Bc1 47. a4 Bd2 48. Nf6 Bc3 49. Nh7 Bd2 50. Nf6 Bc3 51. Nh7 1/2-1/2
+

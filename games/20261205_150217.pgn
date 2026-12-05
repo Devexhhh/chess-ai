@@ -1,0 +1,19 @@
+[Event "Autonomous Chess Match"]
+[Site "?"]
+[Date "2026.12.05"]
+[Round "?"]
+[White "Stockfish White"]
+[Black "Stockfish Black"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1 Nxe5
+8. Rxe5 O-O 9. d4 Bf6 10. Re1 Re8 11. Bf4 Rxe1 12. Qxe1 Ne8 13. c3 d5 14. Nd2
+Bf5 15. a4 a5 16. Qe2 c6 17. Re1 Nd6 18. Nf3 Nc4 19. h3 h6 20. b3 Nd6 21. Qb2
+Be7 22. c4 Ne8 23. Qe2 Bb4 24. Bd2 Bxd2 25. Qxd2 Nc7 26. Bd3 Bxd3 27. Qxd3 Ne6
+28. g3 dxc4 29. bxc4 Qe7 30. d5 cxd5 31. cxd5 Qd6 32. Nh4 Nc5 33. Qd2 Nxa4 34.
+Nf5 Qb4 35. Qd1 Nb2 36. Qa1 a4 37. d6 Qd2 38. Re7 Rd8 39. g4 Qd1+ 40. Qxd1 Nxd1
+41. Rxb7 Nc3 42. Ra7 Nb5 43. Rxa4 Kh7 44. Rb4 Nxd6 45. Rd4 Nb7 46. Rxd8 Nxd8
+47. Kg2 Ne6 48. Nd6 Kg6 49. Kg3 Nd4 50. Kf4 Ne6+ 51. Ke5 Nc5 52. Kd4 Ne6+ 53.
+Ke5 Nc5 54. Kd4 Ne6+ 55. Ke5 Nc5 56. Kd4 Ne6+ 57. Ke5 Nc5 58. Kd4 Ne6+ 59. Ke5
+1/2-1/2
+
