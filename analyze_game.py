@@ -1,0 +1,41 @@
+# analyze_game.py
+
+from pathlib import Path
+
+from engine.analyzer import ChessAnalyzer
+
+
+ENGINE_PATH = "stockfish/stockfish.exe"
+GAMES_DIR = Path("games")
+
+
+def get_latest_game():
+    pgn_files = list(GAMES_DIR.glob("*.pgn"))
+
+    if not pgn_files:
+        raise FileNotFoundError(
+            "No PGN games found. Run main.py to generate a game first."
+        )
+
+    return max(pgn_files, key=lambda file: file.stat().st_mtime)
+
+
+def main():
+    latest_game = get_latest_game()
+
+    analyzer = ChessAnalyzer(
+        engine_path=ENGINE_PATH,
+        depth=15
+    )
+
+    game, move_analyses = analyzer.analyze_pgn(latest_game)
+
+    analyzer.generate_report(
+        game=game,
+        move_analyses=move_analyses,
+        pgn_path=latest_game
+    )
+
+
+if __name__ == "__main__":
+    main()
