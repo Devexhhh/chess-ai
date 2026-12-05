@@ -1,0 +1,109 @@
+===========================================================================
+CHESS GAME ANALYSIS REPORT
+===========================================================================
+Event: Autonomous Chess Match
+Date: 2026.12.05
+White: Stockfish White
+Black: Stockfish Black
+Result: 1/2-1/2
+PGN: 20261205_151351.pgn
+
+MOVE-BY-MOVE ANALYSIS
+---------------------------------------------------------------------------
+No.  Player   Played    Best      Loss (cp)    Classification
+---------------------------------------------------------------------------
+1    White    e4        e4        0            Best
+2    Black    c5        c5        0            Best
+3    White    Nf3       Nf3       0            Best
+4    Black    d6        d6        0            Best
+5    White    d4        d4        0            Best
+6    Black    cxd4      cxd4      0            Best
+7    White    Nxd4      Nxd4      0            Best
+8    Black    Nc6       Nf6       13           Excellent
+9    White    Nc3       Nc3       0            Best
+10   Black    Nf6       Nf6       0            Best
+11   White    Bg5       Nd5       21           Good
+12   Black    Bd7       Bd7       0            Best
+13   White    Qd2       Qd2       0            Best
+14   Black    a6        a6        0            Best
+15   White    O-O-O     O-O-O     0            Best
+16   Black    e6        e6        0            Best
+17   White    f3        f4        3            Excellent
+18   Black    Qc7       Be7       6            Excellent
+19   White    Nxc6      Nxc6      0            Best
+20   Black    Bxc6      Bxc6      0            Best
+21   White    Kb1       Kb1       0            Best
+22   Black    Be7       Be7       0            Best
+23   White    Ne2       h4        4            Excellent
+24   Black    h6        Rc8       8            Excellent
+25   White    Be3       Be3       0            Best
+26   Black    O-O       d5        4            Excellent
+27   White    Nd4       Nd4       0            Best
+28   Black    Rfd8      Rfd8      0            Best
+29   White    c4        g4        11           Excellent
+30   Black    Bd7       Bd7       0            Best
+31   White    g4        Rc1       3            Excellent
+32   Black    b5        b5        0            Best
+33   White    Rc1       Rc1       0            Best
+34   Black    bxc4      bxc4      0            Best
+35   White    Bxc4      Bxc4      0            Best
+36   Black    Qb8       Qb7       0            Excellent
+37   White    Rhg1      Rhg1      0            Best
+38   Black    Rc8       d5        89           Inaccuracy
+39   White    Bxh6      h4        10           Excellent
+40   Black    gxh6      gxh6      0            Best
+41   White    g5        g5        0            Best
+42   Black    Nh5       Nh5       0            Best
+43   White    g6        g6        0            Best
+44   Black    Bf6       Rxc4      0            Excellent
+45   White    Qxh6      Qxh6      0            Best
+46   Black    Ng7       Ng7       0            Best
+47   White    gxf7+     Nb3       86           Inaccuracy
+48   Black    Kxf7      Kxf7      0            Best
+49   White    Qg6+      Qg6+      0            Best
+50   Black    Ke7       Ke7       0            Best
+51   White    Nf5+      Nf5+      0            Best
+52   Black    Nxf5      Nxf5      0            Best
+53   White    Qh7+      Qh7+      0            Best
+54   Black    Ng7       Ng7       0            Best
+55   White    Rxg7+     Rxg7+     0            Best
+56   Black    Bxg7      Bxg7      0            Best
+57   White    Qxg7+     Qxg7+     0            Best
+58   Black    Ke8       Ke8       0            Best
+59   White    Qg6+      Qh8+      0            Excellent
+60   Black    Ke7       Ke7       0            Best
+61   White    Qh7+      Qg5+      26           Good
+62   Black    Ke8       Kd8       7            Excellent
+63   White    Qg8+      Qh5+      0            Excellent
+64   Black    Ke7       Ke7       0            Best
+65   White    Qg7+      Qg7+      0            Best
+66   Black    Ke8       Ke8       0            Best
+67   White    Qg6+      Qg8+      0            Excellent
+68   Black    Ke7       Ke7       0            Best
+
+PLAYER PERFORMANCE SUMMARY
+---------------------------------------------------------------------------
+
+White:
+Moves analyzed: 34
+Average evaluation loss: 4.8 cp
+Best        : 23
+Excellent   : 8
+Good        : 2
+Inaccuracy  : 1
+Mistake     : 0
+Blunder     : 0
+
+Black:
+Moves analyzed: 34
+Average evaluation loss: 3.7 cp
+Best        : 26
+Excellent   : 7
+Good        : 0
+Inaccuracy  : 1
+Mistake     : 0
+Blunder     : 0
+
+===========================================================================
+END OF REPORT
+===========================================================================
