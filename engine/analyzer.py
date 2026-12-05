@@ -23,7 +23,7 @@ class ChessAnalyzer:
         if self.depth is not None:
             return chess.engine.Limit(depth=self.depth)
 
-        return self.get_analysis_limit()
+        return chess.engine.Limit(time=self.time_limit)
 
     def classify_move(self, loss_cp):
         """
@@ -41,6 +41,95 @@ class ChessAnalyzer:
             return "Mistake"
         else:
             return "Blunder"
+
+    def compare_evaluations(self, best_score, played_score):
+        """
+        Compare two evaluations from the moving player's perspective.
+
+        Centipawn loss is calculated only when both evaluations
+        are ordinary centipawn scores. Mate situations are handled
+        separately instead of being converted into arbitrary CP values.
+        """
+
+        best_is_mate = best_score.is_mate()
+        played_is_mate = played_score.is_mate()
+
+        # The best move gives the player a forced mate,
+        # but the played move does not preserve that winning mate.
+        if best_is_mate and best_score.mate() > 0:
+            if not played_is_mate or played_score.mate() < 0:
+                return {
+                    "loss_cp": None,
+                    "classification": "Blunder",
+                    "mate_event": "Missed forced mate",
+                    "mate_distance_loss": None,
+                }
+
+        # The played move allows the opponent to force checkmate.
+        if played_is_mate and played_score.mate() < 0:
+            if not best_is_mate or best_score.mate() >= 0:
+                return {
+                    "loss_cp": None,
+                    "classification": "Blunder",
+                    "mate_event": "Allowed forced mate",
+                    "mate_distance_loss": None,
+                }
+
+        # Both evaluations are ordinary centipawn evaluations.
+        if not best_is_mate and not played_is_mate:
+            best_cp = best_score.score()
+            played_cp = played_score.score()
+
+            loss_cp = max(0, best_cp - played_cp)
+
+            return {
+                "loss_cp": loss_cp,
+                "classification": self.classify_move(loss_cp),
+                "mate_event": None,
+                "mate_distance_loss": None,
+            }
+
+        # Both evaluations indicate mate. Compare the distance
+        # to mate when the mate has the same outcome.
+        if best_is_mate and played_is_mate:
+            best_mate = best_score.mate()
+            played_mate = played_score.mate()
+
+            if best_mate > 0 and played_mate > 0:
+                distance_loss = max(0, played_mate - best_mate)
+            elif best_mate < 0 and played_mate < 0:
+                distance_loss = max(0, abs(best_mate) - abs(played_mate))
+            else:
+                distance_loss = None
+
+            if best_mate * played_mate < 0:
+                return {
+                    "loss_cp": None,
+                    "classification": "Blunder",
+                    "mate_event": "Changed forced-mate outcome",
+                    "mate_distance_loss": None,
+                }
+
+            if distance_loss is not None and distance_loss > 0:
+                classification = "Inaccuracy" if distance_loss <= 2 else "Mistake"
+            else:
+                classification = "Best"
+
+            return {
+                "loss_cp": None,
+                "classification": classification,
+                "mate_event": "Mate distance comparison",
+                "mate_distance_loss": distance_loss,
+            }
+
+        # A mate score was found in only one search, but it does not
+        # represent a missed win or a newly allowed forced mate.
+        return {
+            "loss_cp": None,
+            "classification": "Unrated",
+            "mate_event": "Inconclusive mate comparison",
+            "mate_distance_loss": None,
+        }
 
     def configure_analysis_engine(self, engine):
         """
@@ -60,7 +149,6 @@ class ChessAnalyzer:
         if settings:
             engine.configure(settings)
 
-    
     def analyze_pgn(self, pgn_path):
         pgn_path = Path(pgn_path)
 
@@ -86,66 +174,61 @@ class ChessAnalyzer:
             print(f"Analysis time per position: {self.time_limit}s")
             print("Analysis engine: Stockfish (maximum available strength)\n")
 
-            for move_number, move in enumerate(
-                game.mainline_moves(), start=1
-            ):
+            for move_number, move in enumerate(game.mainline_moves(), start=1):
                 mover = board.turn
                 player = "White" if mover == chess.WHITE else "Black"
 
                 played_move = board.san(move)
 
                 # 1. Analyze the position without restricting the move.
-                best_info = engine.analyse(
-                    board,
-                    self.get_analysis_limit()
-                )
+                best_info = engine.analyse(board, self.get_analysis_limit())
 
                 best_move = best_info["pv"][0]
                 best_move_san = board.san(best_move)
 
                 # 2. Analyze the same position, forcing the actual move.
                 played_info = engine.analyse(
-                    board,
-                    self.get_analysis_limit(),
-                    root_moves=[move]
+                    board, self.get_analysis_limit(), root_moves=[move]
                 )
 
                 # 3. Convert both evaluations to the mover's perspective.
                 best_score = best_info["score"].pov(mover)
                 played_score = played_info["score"].pov(mover)
 
-                best_cp = best_score.score(mate_score=100000)
-                played_cp = played_score.score(mate_score=100000)
-
-                # 4. Calculate approximate evaluation loss.
-                loss_cp = max(0, best_cp - played_cp)
-
+                comparison = self.compare_evaluations(best_score, played_score)
                 if move == best_move:
-                    loss_cp = 0
-                    classification = "Best"
-                else:
-                    classification = self.classify_move(loss_cp)
+                    comparison["loss_cp"] = 0
+                    comparison["classification"] = "Best"
 
                 analysis = {
                     "move_number": move_number,
                     "player": player,
                     "played_move": played_move,
                     "best_move": best_move_san,
-                    "loss_cp": loss_cp,
-                    "classification": classification,
+                    "loss_cp": comparison["loss_cp"],
+                    "classification": comparison["classification"],
+                    "mate_event": comparison["mate_event"],
+                    "mate_distance_loss": comparison["mate_distance_loss"],
                     "before_eval": str(best_score),
                     "played_eval": str(played_score),
                 }
 
-                move_analyses.append(analysis)
+                loss_display = (
+                    f"{analysis['loss_cp']} cp"
+                    if analysis["loss_cp"] is not None
+                    else "Mate/NA"
+                )
 
                 print(
                     f"{move_number:>3}. {player:<5} | "
                     f"Played: {played_move:<7} | "
                     f"Best: {best_move_san:<7} | "
-                    f"Loss: {loss_cp:>5} cp | "
-                    f"{classification}"
+                    f"Loss: {loss_display:<10} | "
+                    f"{analysis['classification']}"
                 )
+
+                # IMPORTANT: Store the analysis before moving to the next position.
+                move_analyses.append(analysis)
 
                 # Move to the next position in the actual game.
                 board.push(move)
@@ -192,33 +275,37 @@ class ChessAnalyzer:
         report_lines.append("\nPLAYER PERFORMANCE SUMMARY")
         report_lines.append("-" * 75)
 
-        categories = ["Best", "Excellent", "Good", "Inaccuracy", "Mistake", "Blunder"]
+        categories = [
+            "Best",
+            "Excellent",
+            "Good",
+            "Inaccuracy",
+            "Mistake",
+            "Blunder",
+            "Unrated",
+        ]
 
         for player in ["White", "Black"]:
-            player_moves = [
-                move for move in move_analyses
-                if move["player"] == player
+            player_moves = [move for move in move_analyses if move["player"] == player]
+
+            counts = Counter(move["classification"] for move in player_moves)
+
+            cp_losses = [
+                move["loss_cp"] for move in player_moves if move["loss_cp"] is not None
             ]
 
-            counts = Counter(
-                move["classification"] for move in player_moves
-            )
+            total_loss = sum(cp_losses)
 
-            total_loss = sum(move["loss_cp"] for move in player_moves)
+            average_loss = total_loss / len(cp_losses) if cp_losses else 0
 
-            average_loss = (
-                total_loss / len(player_moves)
-                if player_moves else 0
-            )
+            average_loss = total_loss / len(player_moves) if player_moves else 0
 
             report_lines.append(f"\n{player}:")
             report_lines.append(f"Moves analyzed: {len(player_moves)}")
             report_lines.append(f"Average evaluation loss: {average_loss:.1f} cp")
 
             for category in categories:
-                report_lines.append(
-                    f"{category:<12}: {counts.get(category, 0)}"
-                )
+                report_lines.append(f"{category:<12}: {counts.get(category, 0)}")
 
         report_lines.append("\n" + "=" * 75)
         report_lines.append("END OF REPORT")
