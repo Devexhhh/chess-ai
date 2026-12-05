@@ -1,36 +1,23 @@
-import chess
-import chess.engine
 
-ENGINE_PATH = r".\stockfish\stockfish.exe"
+from engine.game_manager import ChessGameManager
+
+
+ENGINE_PATH = "stockfish/stockfish.exe"
+
 
 def main():
-    board = chess.Board()
-    engine = chess.engine.SimpleEngine.popen_uci(ENGINE_PATH)
 
-    try:
-        print("Stockfish initialized successfully!")
-        print("\nInitial board: ")
-        print(board)
-        print()
+    manager = ChessGameManager(
+        engine_path=ENGINE_PATH,
 
-        result = engine.analyse(
-            board,
-            chess.engine.Limit(time=1.0),
-        )
+        white_difficulty="beginner",
+        black_difficulty="advanced",
 
-        print("Evaluation: ", result["score"].white())
-        print("Principal variation: ", result.get("pv", []))
+        max_moves=100
+    )
 
-        move = engine.play(
-            board,
-            chess.engine.Limit(time=1.0),
-        ).move
+    manager.play()
 
-        print("\n Stockfish recommends: ", board.san(move))
-        print("UCI move: ", move.uci())
-
-    finally:
-        engine.quit()
 
 if __name__ == "__main__":
     main()
